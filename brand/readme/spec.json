@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "passkey",
+    "eyebrow": "ZXDEV  ·  RFC 4226 ROLLING M2M AUTH",
+    "headline": [
+      "Rolling shared-secret",
+      "tokens for Go services."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Machine-to-machine auth via rolling interval codes from a shared Base32 secret — with CMD, Server, and Client wrappers.",
+    "chips": [
+      { "label": "Go 1.20+", "accent": "cyan" },
+      { "label": "0 External Deps", "accent": "teal" },
+      { "label": "RFC 4226 Style", "accent": "blue" },
+      { "label": "MIT", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "ROLLING TOKEN",
+      "left": { "title": "SECRET", "sub": "Base32" },
+      "center": { "title": "INTERVAL", "sub1": "SetHeader", "sub2": "IsValid" },
+      "right": { "title": "VERIFY", "sub": "HTTP 200" },
+      "status": "CMD (pkgen) · Server · Client",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "CMD Wrapper", "url": "#cmd-wrapper", "accent": "cyan" },
+    { "label": "Server Wrapper", "url": "#server-wrapper", "accent": "blue" },
+    { "label": "Client Wrapper", "url": "#client-wrapper", "accent": "teal" },
+    { "label": "Examples", "url": "example/", "accent": "violet" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "SERVER & CLIENT  ·  STDLIB",
+      "title": "Drop-In HTTP Middleware",
+      "accent": "cyan",
+      "url": "#server-wrapper",
+      "lines": "Wrap protected routes with pk.IsValid(handler) on the server and stamp requests via pk.SetHeader(req) on the client.",
+      "footer": "NEWSERVER()  ·  NEWCLIENT()"
+    },
+    {
+      "eyebrow": "CLI HELPER  ·  PKGEN",
+      "title": "Generate Secrets & Tokens",
+      "accent": "teal",
+      "url": "#cmd-wrapper",
+      "lines": "Build cmd/pkgen to generate random Base32 secrets or emit the current rolling interval token for curl testing.",
+      "footer": "CMD/  ·  EXAMPLE/SERVER + CLIENT"
+    }
+  ],
+  "blocks": {
+    "passkey-flow": {
+      "type": "diagram",
+      "variant": "schematic",
+      "title": "MACHINE-TO-MACHINE ROLLING TOKEN FLOW",
+      "meta": "SHARED BASE32 SECRET · INTERVAL ROTATION",
+      "caption": "FIG 1 — CLIENT OR PKGEN DERIVES THE CURRENT INTERVAL TOKEN AND SERVER MIDDLEWARE VALIDATES IT",
+      "nodes": [
+        {
+          "title": "SECRET",
+          "sub1": "shared Base32",
+          "sub2": "+ interval",
+          "accent": "cyan",
+          "arrow_label": "DERIVE"
+        },
+        {
+          "title": "CLIENT / CLI",
+          "sub1": "pk.SetHeader",
+          "sub2": "or pkgen",
+          "accent": "blue",
+          "highlight": true,
+          "arrow_label": "HEADER"
+        },
+        {
+          "title": "SERVER",
+          "sub1": "pk.IsValid",
+          "sub2": "HTTP middleware",
+          "accent": "violet",
+          "arrow_label": "ALLOW"
+        },
+        {
+          "title": "HANDLER",
+          "sub1": "authenticated",
+          "sub2": "M2M request",
+          "accent": "teal"
+        }
+      ],
+      "status": "zero external dependencies · working server/client examples under example/",
+      "status_accent": "teal"
+    },
+    "sec-cmd": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "cmd-wrapper",
+      "index": "01",
+      "eyebrow": "SECRET & TOKEN CLI",
+      "title": "CMD Wrapper",
+      "meta": "PASSKEY.CMD · PKGEN",
+      "accent": "cyan"
+    },
+    "sec-server": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "server-wrapper",
+      "index": "02",
+      "eyebrow": "HTTP MIDDLEWARE",
+      "title": "Server Wrapper",
+      "meta": "HKEY · PK.ISVALID()",
+      "accent": "blue"
+    },
+    "sec-client": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "client-wrapper",
+      "index": "03",
+      "eyebrow": "REQUEST SIGNING",
+      "title": "Client Wrapper",
+      "meta": "PK.SETHEADER(REQ)",
+      "accent": "teal"
+    }
+  }
+}
